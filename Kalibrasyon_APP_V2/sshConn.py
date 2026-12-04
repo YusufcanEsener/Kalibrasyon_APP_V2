@@ -9,10 +9,10 @@ fileDict = os.path.dirname(__file__)
 
 SSH_NAME = "armbianvolti"
 SSH_PASS = "11235813[]armbianvolti"
-TOFILECLBRT = "\meterCalibration.json"
-TOFILESESSION = "\settings.json"
-TOFILEPERIODICDATA = "\latestPeriodicData.json"
-TOFILELASTCARDDATA = "\latestCardData.json"
+TOFILECLBRT = r"\meterCalibration.json"
+TOFILESESSION = r"\settings.json"
+TOFILEPERIODICDATA = r"\latestPeriodicData.json"
+TOFILELASTCARDDATA = r"\latestCardData.json"
 FROMFILECLBRT = 'meterCalibration.json'
 FROMFILESESSION = 'settings.json' 
 FROMFILEPERIODICDATA = 'latestPeriodicData.json'

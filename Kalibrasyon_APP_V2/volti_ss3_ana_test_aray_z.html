@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLTI-SS3 — Ana Test Arayüzü</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003E80',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E56A0',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EFF6FF',
+        'light-on-primary-tint': '#1E3A8A',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F3F4F6',
+        'light-on-background': '#111C33',
+        'light-surface': '#F3F4F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#111C33',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#AAC7FF',
+        'dark-on-primary': '#002F64',
+        'dark-primary-container': '#1E56A0',
+        'dark-on-primary-container': '#B4CDFF',
+        'dark-secondary': '#B6C7EA',
+        'dark-on-secondary': '#20314D',
+        'dark-secondary-container': '#394967',
+        'dark-on-secondary-container': '#D6E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919C',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '16px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Product Identity -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">VOLTI-SS3</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">EOL Test &amp; Kalibrasyon</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">EV Şarj Cihazı Üretim Sonu Test Sistemi</span>
+        </div>
+      </div>
+
+      <!-- Connection Statuses -->
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="Sistem Bağlantı Durumları">
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cihaz:</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Bağlı Değil</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">SSH:</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Bağlı Değil</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Modbus:</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Bağlı Değil</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Veritabanı:</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Bağlı Değil</span>
+        </div>
+      </div>
+
+      <!-- Overall System Status & Clock -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <!-- COMPONENT: badge-warning -->
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-warning-container text-on-warning-container">
+          <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cihaz Bekleniyor</span>
+        </span>
+        <div class="border-l border-light-outline-variant pl-gutter-md flex flex-col items-end">
+          <span id="live-clock-time" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">--:--:--</span>
+          <span id="live-clock-date" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">--.--.----</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 p-gutter-lg grid grid-cols-12 gap-gutter-lg">
+
+      <!-- LEFT COLUMN: Device Connection & Selected Device (5 cols) -->
+      <section class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-labelledby="sec-device-title">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">lan</span>
+            <h2 id="sec-device-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Ağ Cihazı ve Bağlantı</h2>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cihazları Tara</span>
+          </button>
+        </div>
+
+        <!-- Network Device List -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bulunan Ağ Cihazları</span>
+          <!-- COMPONENT: table-selectable -->
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-lowest">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">IP Adresi</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cihaz Kimliği</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Durum</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="3" class="px-gutter-md py-gutter-lg text-center bg-light-surface-container-low">
+                    <div class="flex flex-col items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[24px] text-light-outline" aria-hidden="true">device_unknown</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Henüz ağ taraması yapılmadı. Başlamak için &#34;Cihazları Tara&#34; butonuna basın.</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Device Highlight Panel -->
+        <div class="mt-auto rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Seçili Cihaz Bilgileri</span>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Seçim Yok</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">IP Adresi</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">-</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">MAC Adresi</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">-</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cihaz Kimliği</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Henüz okunmadı</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SSH Bağlantı Durumu</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Bağlı Değil</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Barcode + Workflow Stepper + Operation Controls (7 cols) -->
+      <div class="col-span-7 flex flex-col gap-gutter-lg">
+
+        <!-- BARCODE / PRODUCT IDENTITY -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-lg" aria-labelledby="sec-barcode-title">
+          <div class="flex-1 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">barcode_reader</span>
+              <h2 id="sec-barcode-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Barkod ve Ürün Kimliği</h2>
+            </div>
+
+            <div class="flex items-end gap-gutter-sm">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ürün Barkodu</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-3 pointer-events-none">qr_code_scanner</span>
+                  <input type="text" placeholder="Barkod okutun..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Barkod Oku</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Product Serial Display -->
+          <div class="w-64 rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs shrink-0">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ürün Seri Numarası</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">Doğrulanmadı</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-outline tabular-nums">Henüz okunmadı</span>
+          </div>
+        </section>
+
+        <!-- PRODUCTION WORKFLOW STEPPER -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-labelledby="sec-workflow-title">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">account_tree</span>
+              <h2 id="sec-workflow-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Üretim Test Akışı</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Adım 1 / 8 — Cihaz taraması bekleniyor</span>
+          </div>
+
+          <ol class="grid grid-cols-4 gap-gutter-sm">
+            <!-- Step 1: Current / Next Expected -->
+            <li class="rounded border border-light-primary bg-light-primary-tint p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">1</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-tint">Cihaz Bulundu</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">Bekleniyor</span>
+              </div>
+            </li>
+            <!-- Step 2: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">2</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">SSH Bağlantısı</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 3: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">3</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">MAC Adresi Okundu</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 4: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">4</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Dosyalar Alındı</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 5: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">5</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Yetkilendirme</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 6: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">6</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Kalibrasyon</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 7: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">7</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Test İşlemi</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+            <!-- Step 8: Pending -->
+            <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-full bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0 font-mono text-mono-sm tabular-nums">8</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Veritabanına Kayıt</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Bekliyor</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- OPERATION CONTROLS -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg grid grid-cols-12 gap-gutter-lg" aria-labelledby="sec-controls-title">
+          <h2 id="sec-controls-title" class="sr-only">Operasyon Kontrolleri</h2>
+
+          <!-- Group 1: Cihaz İşlemleri (6 cols) -->
+          <div class="col-span-6 flex flex-col gap-gutter-sm border-r border-light-outline-variant pr-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cihaz İşlemleri</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dosya Al</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Otorizasyon</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Auth İzin</span>
+              </button>
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-error-container text-light-on-error-container border border-light-outline-variant hover:bg-light-error hover:text-light-on-error transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Temizle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 2: Test İşlemleri (3 cols) -->
+          <div class="col-span-3 flex flex-col gap-gutter-sm border-r border-light-outline-variant pr-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Test İşlemleri</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shadow-sm cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Test Oto.</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Test Rst</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">KAYDET</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 3 & 4: Bağlantı & Kalibrasyon (3 cols) -->
+          <div class="col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bağlantı ve Kalibrasyon</span>
+            <div class="flex flex-col gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cast_connected</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ekran Bağlan</span>
+              </button>
+              <a href="../calibration/KalibrasyonArayuzu.html" data-component-id="button-calibration" data-component-type="button" data-component-variant="tint" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-tint text-light-on-primary-tint border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Kalibrasyon</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- BOTTOM ROW: LIVE EVENT LOG (12 cols) -->
+      <section class="col-span-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm" aria-labelledby="sec-log-title">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">terminal</span>
+            <h2 id="sec-log-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Canlı Olay Günlüğü</h2>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span> Başarı
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span> Bilgi
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span> Uyarı
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span> Hata
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-low min-h-[140px] flex items-center justify-center p-gutter-lg">
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px] text-light-outline" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Henüz olay kaydı bulunmuyor. Cihaz taraması veya test işlemi başlatıldığında günlük kayıtları burada görünecektir.</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function updateClock() {
+      const timeEl = document.getElementById('live-clock-time');
+      const dateEl = document.getElementById('live-clock-date');
+      function tick() {
+        const now = new Date();
+        if (timeEl) timeEl.textContent = now.toLocaleTimeString('tr-TR', { hour12: false });
+        if (dateEl) dateEl.textContent = now.toLocaleDateString('tr-TR');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+
+</body></html>

@@ -25,7 +25,7 @@ Uygulama = QApplication(sys.argv)
 pencere = QMainWindow()
 ui=Ui_MainWindow()
 ui.setupUi(pencere)
-pencere.show()
+pencere.showMaximized()
 file = FILE_Operation()
 
 
@@ -57,26 +57,38 @@ class SSHWorker(QThread):
             self.finished_signal.emit(False, err)
 
 
+ssh_session_id = 0
+
+
 def start_ssh_task(task_fn, on_success, on_error, status_msg="Cihaza bağlanılıyor..."):
-    global active_ssh_worker
+    global active_ssh_worker, ssh_session_id
     if active_ssh_worker is not None and active_ssh_worker.isRunning():
-        ui.msgList.clear()
-        ui.msgList.addItem("Devam eden bir SSH işlemi var, lütfen bekleyin...")
+        ui.log_event("WARNING", "Devam eden bir SSH işlemi var, lütfen bekleyin...")
         return
 
+    ssh_session_id += 1
+    current_session = ssh_session_id
+
     if status_msg:
-        ui.msgList.clear()
-        ui.msgList.addItem(status_msg)
+        ui.log_event("INFO", status_msg)
+    ui.updateStatus("ssh", "connecting", "SSH: Bağlanıyor...")
+    ui.updateStatus("process", "working", "Durum: İşlem Sürüyor")
 
     worker = SSHWorker(task_fn)
     active_ssh_worker = worker
 
     def _on_done(ok, payload):
         global active_ssh_worker
+        if current_session != ssh_session_id:
+            return
         active_ssh_worker = None
         if ok:
+            ui.updateStatus("ssh", "disconnected", "SSH: Bağlantı Kesildi")
+            ui.updateStatus("process", "op_success", "Durum: SSH İşlem Başarılı")
             on_success(payload)
         else:
+            ui.updateStatus("ssh", "error", "SSH: Hata")
+            ui.updateStatus("process", "error", "Durum: SSH Hatası")
             on_error(payload)
 
     worker.finished_signal.connect(_on_done)
@@ -116,6 +128,7 @@ def clickedListbox():
     if not ip:
         return
     target_ip = str(ip[0])
+    ui.updateStatus("device", "selected", f"Cihaz: Seçildi ({target_ip})")
 
     def _task():
         connection = ssh(target_ip, SSH_NAME, SSH_PASS)
@@ -140,19 +153,23 @@ def clickedListbox():
 
         perm_conn = ssh(data["ip"], SSH_NAME, SSH_PASS)
         perm_conn.setPermission()
-        return {"mac": mac_raw, "password": str(main_password)}
+        return {"ip": data["ip"], "mac": mac_raw, "password": str(main_password)}
 
     def _on_success(res):
+        ui.lnip.setText(res["ip"])
         ui.lnmac.setText(res["mac"])
         ui.lnpass.setText(res["password"])
-        ui.msgList.clear()
-        ui.msgList.addItem("Kayıt ve İzin başarılı")
+        ui.set_status_badge(ui.lblStatusDevice, "connected", f"Cihaz: {res['ip']}")
+        ui.set_step_state(0, "done")
+        ui.set_step_state(1, "done")
+        ui.set_step_state(2, "done")
+        ui.log_event("SUCCESS", f"Cihaz bilgileri alındı ve izin verildi ({res['ip']}).")
         ui.btnGetFile.setEnabled(True)
         ui.listView.clear()
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantı hatası: " + str(err))
+        ui.set_step_state(1, "error")
+        ui.log_event("ERROR", "Bağlantı hatası: " + str(err))
         showCustomErrorDialog("Test cihazı internete bağlı değil veya SSH yanıt vermiyor. Lütfen bağlantıyı kontrol ediniz.")
 
     start_ssh_task(_task, _on_success, _on_error, f"{target_ip} adresine bağlanılıyor...")
@@ -160,8 +177,7 @@ def clickedListbox():
 def clearLog():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Hata kayıtları silinemedi")
+        ui.log_event("Bilgi", "Hata kayıtları silinemedi")
         return
 
     def _task():
@@ -169,14 +185,12 @@ def clearLog():
         faultLog.logClear()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Hata kayıtları başarılı bir şekilde silindi.")
+        ui.log_event("Bilgi", "Hata kayıtları başarılı bir şekilde silindi.")
         ui.btnOpenCom.setEnabled(True)
         ui.btnClear.setEnabled(False)
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Hata kayıtları siliniyor...")
 
@@ -184,34 +198,34 @@ def getFile():
     currClibFile = file.getExtension(TOFILECLBRT)
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Dosyalar Alınamadı")
+        ui.log_event("Bilgi", "Dosyalar Alınamadı")
         return
 
     def _task():
         connection = ssh(data["ip"], SSH_NAME, SSH_PASS)
         connection.getFile(FROMFILECLBRT, currClibFile)
         mac = data["mac"][::-1]
-        data["chargePointId"] = "Volti-SS3-" + mac.replace(':', '')
+        cp_id = "Volti-SS3-" + mac.replace(':', '')
+        data["chargePointId"] = cp_id
         file.fileOP_write(UPDATEDFILE, data)
+        return cp_id
 
-    def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Dosyalar başarılı bir şekilde alındı")
+    def _on_success(cp_id):
+        ui.lnchargeid.setText(cp_id)
+        ui.set_step_state(4, "done")
+        ui.log_event("SUCCESS", f"meterCalibration.json alındı ({cp_id}).")
         ui.btnGetFile.setEnabled(False)
         ui.btnAuthPerm.setEnabled(True)
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Dosyalar alınıyor...")
             
 def reset():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Resetleme gerçekleşmedi.")
+        ui.log_event("Bilgi", "Resetleme gerçekleşmedi.")
         return
 
     def _task():
@@ -219,20 +233,19 @@ def reset():
         res.reset()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Cihaz başarılı bir şekilde resetlendi.")
+        ui.log_event("Bilgi", "Cihaz başarılı bir şekilde resetlendi.")
         ui.btnReset.setEnabled(False)
         ui.btnCall.setEnabled(True)
         if ui.lnsernmr.text() != "":
             ui.btnkaydet.setEnabled(True)
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Cihaz resetleniyor...")
     
 def refresh():
+    ui.updateStatus("device", "scanning", "Cihaz: Taranıyor...")
     ui.listView.clear()
     cmd_out = os.popen("arp -a").read()
     line_arr = cmd_out.split('\n')
@@ -242,23 +255,26 @@ def refresh():
     for i in range(0, line_count):
         y.append(line_arr[i])
     
-    z = (str(y[3]).split(' '))
     ui.listView.addItems(y)
+    if any(line.strip() for line in y):
+        ui.updateStatus("device", "found", "Cihaz: Cihaz Bulundu")
+        ui.log_event("Bilgi", "Ağ taraması tamamlandı.")
+    else:
+        ui.updateStatus("device", "unreachable", "Cihaz: Erişilemiyor")
+        ui.log_event("Uyarı", "Ağ taramasında cihaz bulunamadı.")
     
     if not file.doesFileExists(UPDATEDFILE):
         aList = {"ip":"", "mac":"", "password":"", "chargePointId":"", "tagID":"", "voltage1": 0, "voltage2": 0, "voltage3": 0, "current1": 0, "current2": 0, "current3": 0, "testCount":0, "testsOutput1": "", "testsOutput2": "", "testsOutput3": "", "testsOutput4": "", "testsOutput5": ""}
         jsonString = json.dumps(aList)
         ex = file.getExtension("\\"+UPDATEDFILE)
         file.createFile(ex, jsonString)
-        ui.msgList.clear()
-        ui.msgList.addItem("Dosya oluşturuldu")
+        ui.log_event("Bilgi", "Dosya oluşturuldu")
 
 
 def g_Auth():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon Başarısız.")
+        ui.log_event("Bilgi", "Otorizasyon Başarısız.")
         return
 
     def _task():
@@ -266,22 +282,19 @@ def g_Auth():
         auth.authorization()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon Başarılı.")
+        ui.log_event("Bilgi", "Otorizasyon Başarılı.")
         ui.btnAuth.setEnabled(False)
         ui.btnCalib.setEnabled(True)
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Otorizasyon yapılıyor...")
         
 def auth_Perm():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon İzni verilemedi.")
+        ui.log_event("Bilgi", "Otorizasyon İzni verilemedi.")
         return
 
     def _task():
@@ -289,14 +302,12 @@ def auth_Perm():
         setUART.setPermissionUart()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon İzni verildi.")
+        ui.log_event("Bilgi", "Otorizasyon İzni verildi.")
         ui.btnAuth.setEnabled(True)
         ui.btnAuthPerm.setEnabled(False)
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Otorizasyon izni veriliyor...")
         
@@ -312,7 +323,10 @@ def KAYDET():
     if isValid:
       try:
         if ui.lnsernmr.text() != None:
+            ui.set_status_badge(ui.lblStatusDB, "connecting", "DB: Bağlanıyor...")
             isOK, count = db.SELECT(values)
+            if not isOK:
+                ui.set_status_badge(ui.lblStatusDB, "error", "DB: Hata")
             data_list=db.selecet_test_data(count,values)
             values = [data["ip"], data["mac"], data["password"], data["chargePointId"], str(data["voltage1"]),
             str(data["voltage2"]), str(data["voltage3"]), str(data["current1"]),
@@ -326,7 +340,20 @@ def KAYDET():
             if count < 5:
                 count = count + 1
                 data["testCount"] = count
-                modbus_values = modbus.MBus.connect(ui.cmbCom.currentText())
+                ui.updateStatus("modbus", "connecting", "Modbus: Bağlanıyor...")
+                mb_ok = False
+                try:
+                    modbus_values = modbus.MBus.connect(ui.cmbCom.currentText())
+                    mb_ok = True
+                    ui.updateStatus("process", "op_success", "Durum: Modbus Okuma Başarılı")
+                except Exception as mb_err:
+                    ui.updateStatus("modbus", "error", "Modbus: Hata")
+                    ui.updateStatus("process", "error", "Durum: Modbus Hatası")
+                    ui.log_event("Hata", "Modbus okuma hatası: " + str(mb_err))
+                    return
+                finally:
+                    if mb_ok:
+                        ui.updateStatus("modbus", "disconnected", "Modbus: Bağlantı Kesildi")
                 data[f"testsOutput{count}"] = ",".join(map(str, modbus_values))
             file.fileOP_write(UPDATEDFILE, data)
             isValid, data = file.fileOP_read(UPDATEDFILE)
@@ -343,8 +370,10 @@ def KAYDET():
                     isOK, msg = db.UPDATE(values)
                     
                     if isOK:
-                        ui.msgList.clear()
-                        ui.msgList.addItem(msg)
+                        ui.updateStatus("db", "disconnected", "DB: Bağlantı Kesildi")
+                        ui.updateStatus("process", "op_success", "Durum: Kayıt Başarılı")
+                        ui.set_step_state(7, "done", "Kaydedildi")
+                        ui.log_event("Başarı", msg)
                         ui.lnsernmr.clear()
                         ui.btnCalib.setEnabled(False)
                         ui.btnCall.setEnabled(False)
@@ -356,17 +385,16 @@ def KAYDET():
                         ui.btnAuthPerm.setEnabled(False)
                         
                     else:
-                        ui.msgList.clear()
-                        ui.msgList.addItem(msg)
+                        ui.set_status_badge(ui.lblStatusDB, "error", "DB: Hata")
+                        ui.log_event("Hata", msg)
             else:
-                ui.msgList.clear()
-                ui.msgList.addItem("Bu cihaza kayıt yapılamaz!!!")
+                ui.log_event("Bilgi", "Bu cihaza kayıt yapılamaz!!!")
         else:
-            ui.msgList.clear()
-            ui.msgList.addItem("Barkod numarası girilmedi.")
+            ui.log_event("Bilgi", "Barkod numarası girilmedi.")
       except Exception as err:
-          ui.msgList.clear()
-          ui.msgList.addItem("Kayıt sırasında hata oluştu: " + str(err))
+          ui.set_status_badge(ui.lblStatusDB, "error", "DB: Hata")
+          ui.set_status_badge(ui.lblStatusModbus, "error", "Modbus: Hata")
+          ui.log_event("Hata", "Kayıt sırasında hata oluştu: " + str(err))
         
             
 def showNewWindow(self):
@@ -377,8 +405,7 @@ def showNewWindow(self):
 def testAuth():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon İzni verilemedi.")
+        ui.log_event("Bilgi", "Otorizasyon İzni verilemedi.")
         return
 
     def _task():
@@ -388,20 +415,17 @@ def testAuth():
         auth.authorization()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon İzni ve Otorizasyon verildi.")
+        ui.log_event("Bilgi", "Otorizasyon İzni ve Otorizasyon verildi.")
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Test otorizasyonu yapılıyor...")
 
 def testRst():
     isValid, data = file.fileOP_read(UPDATEDFILE)
     if not isValid:
-        ui.msgList.clear()
-        ui.msgList.addItem("Otorizasyon İzni verilemedi.")
+        ui.log_event("Bilgi", "Otorizasyon İzni verilemedi.")
         return
 
     def _task():
@@ -411,16 +435,19 @@ def testRst():
         rst.reset()
 
     def _on_success(_):
-        ui.msgList.clear()
-        ui.msgList.addItem("Hatalar silindi ve Cihaz Resetlendi.")
+        ui.log_event("Bilgi", "Hatalar silindi ve Cihaz Resetlendi.")
 
     def _on_error(err):
-        ui.msgList.clear()
-        ui.msgList.addItem("Bağlantıda bir hata oluştu. Hata: " + str(err))
+        ui.log_event("Bilgi", "Bağlantıda bir hata oluştu. Hata: " + str(err))
 
     start_ssh_task(_task, _on_success, _on_error, "Hatalar siliniyor ve cihaz resetleniyor...")
 
+def fullAutoInfo():
+    ui.log_event("Bilgi", "Full otomasyon henüz etkin değil. Lütfen manuel işlem butonlarını kullanın.")
+    QMessageBox.information(pencere, "Bilgi", "Full otomasyon henüz etkin değildir.\nLütfen manuel işlem butonlarını kullanınız.")
+
 #------BUTON KISMI---------
+ui.btnFullAuto.clicked.connect(fullAutoInfo)
 ui.btnTestAuth.clicked.connect(testAuth)
 ui.btnTestRst.clicked.connect(testRst)
 ui.btnAuth.clicked.connect(g_Auth)
