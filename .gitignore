@@ -6,6 +6,8 @@
 # Node artifact files
 node_modules/
 dist/
+Kalibrasyon_APP/
+
 
 # Compiled Java class files
 *.class
@@ -22,6 +24,7 @@ dist/
 # Maven
 target/
 dist/
+build/
 
 # JetBrains IDE
 .idea/
@@ -47,4 +50,8 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+
+docs/
+.agents
+
 
